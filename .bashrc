@@ -139,14 +139,6 @@ if [ -x /usr/bin/dircolors ]; then
     alias fgrep='fgrep --color=auto'
 fi
 
-# some more ls aliases
-if type exa >/dev/null 2>&1; then
-  alias ll='exa -alF'
-else
-  alias ll='ls -alF'ff
-fi
-alias la='ls -Afdeclare -A'
-alias l='ls -CF'
 alias tac='tail -r'
 
 GREEN="$(tput setaf 46)"
