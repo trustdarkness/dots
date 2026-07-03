@@ -175,7 +175,6 @@ function setxdebug() {
   set -x
 }
 
-
 function unsetxdebug() {
   if [[ "${1:-}" == '-r' ]]; then
     if [ -f "$xdebug_f" ]; then
@@ -201,47 +200,6 @@ function history_rm_last() {
     return 0
   fi
   return 1
-}
-
-function setcompletion() {
-  if [[ $(uname) == 'Darwin' ]]; then
-    bc2=$(brew list bash-completion@2)
-    if [ $? -gt 0 ]; then
-      >&2 printf "Modern bash and brew installed completion (@2) recommended\n"
-      >&2 printf "otherwise, ymmv\n\n"
-      >&2 printf "brew install bash\n"
-      >&2 printf "brew install bash-completion@2\n"
-    fi
-  fi
-  # enable programmable completion features (you don't need to enable
-  # this, if it's already enabled in /etc/bash.bashrc and /etc/profile
-  # sources /etc/bash.bashrc).
-  if ! shopt -oq posix; then
-    if ! type -p _init_completion > /dev/null; then
-      if [ -f /etc/profile.d/bash_completion.sh ]; then
-        source /etc/profile.d/bash_completion.sh
-      elif [[ -r "/usr/local/etc/profile.d/bash_completion.sh" ]]; then
-         source "/usr/local/etc/profile.d/bash_completion.sh"
-      elif [ -f /usr/local/etc/bash_completion ]; then
-        source /usr/local/etc/bash_completion
-      elif [ -d /usr/local/etc/bash_completion.d ]; then
-        for file in $(ls /usr/local/etc/bash_completion.d); do
-          if [ -e "${file}" ]; then
-            source "${file}"
-          fi
-        done
-      elif [ -f /usr/share/bash-completion/bash_completion ]; then
-        source /usr/share/bash-completion/bash_completion
-      elif [ -f /etc/bash_completion ]; then
-        source /etc/bash_completion
-      fi
-    fi
-  fi
-  # double check and print an error if we didn't succeed
-  if ! type -p _init_completion; then
-    >&2 printf "_init_completion not available, we may have failed to setup\n"
-    >&2 printf "bash completion."
-  fi
 }
 
 # aliases generally here instead of .bash_aliases
