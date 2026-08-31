@@ -31,12 +31,15 @@ MACFILEINFODATEFMT="%m/%d/%Y %T"
 MACOS_LOG_DATEFMT="%Y-%m-%d" # used by the "log" command
 MACOS_LOG_TSFMT="$MACOS_LOG_DATEFMT %H:%M:%S"
 
+# -E transfers resource forks, when found and usable
+RSYNCOPTS="-rlutUPEv"
+
 TO_APPLEPATH_ASCRIPT="$D/applescripts/getApplepathFromPOSIXPath.applescript"
 
 # https://apple.stackexchange.com/questions/24783/uncheck-reopen-windows-when-logging-back-in-by-default
 function relaunch_disable() {
   # the defaults method doesn't work reliably
-  defaults() {
+  default() {
     defaults write com.apple.loginwindow LoginwindowLaunchesRelaunchApps -bool false
     defaults write com.apple.loginwindow TALLogoutSavesState -bool false
     defaults write NSGlobalDomain NSQuitAlwaysKeepsWindows -bool false
@@ -51,8 +54,8 @@ function relaunch_disable() {
   # default to filesystem method
   while [ $# -gt 0 ]; do
     case "${1:-}" in
-      "defaults")
-        defaults
+      "default")
+        default
         shift
         ;;
       *)
@@ -198,7 +201,14 @@ function fc-list() {
 
 # https://stackoverflow.com/questions/16375519/how-to-get-the-default-shell
 function getusershell() {
-  dscl . -read ~/ UserShell | sed 's/UserShell: //'
+  user="${1:-$LOGNAME}"
+  dscl . -read /Users/"$user" UserShell | sed 's/UserShell: //'
+  return $?
+}
+
+function getuserhome() {
+  user="${1:-$LOGNAME}"
+  dscl . -read /Users/"$user" NFSHomeDirectory | sed 's/NFSHomeDirectory: //'
   return $?
 }
 
